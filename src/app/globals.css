@@ -62,6 +62,20 @@
   }
 }
 
+@layer utilities {
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+  }
+
+  .glow-accent-strong {
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+  }
+
+  .elevation-hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

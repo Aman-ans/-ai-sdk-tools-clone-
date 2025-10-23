@@ -10,7 +10,11 @@ A modern Next.js 14 foundation with TypeScript, Tailwind CSS, and a carefully cr
 - **Accessibility-first** focus states with visible ring indicators
 - **Reduced motion** support for users who prefer less animation
 - **Custom spacing scale** for precise layout control
-- **Smooth animations** (fade-in, slide-up, float)
+- **Smooth animations** (fade-in, slide-up, float, stagger-in, glow effects)
+- **Features Grid** with 3-column responsive layout, iconography, hover glow/elevation
+- **Scroll animations** with Intersection Observer for staggered entrance effects
+- **CTA Section** with outlined buttons, arrow icons, and hover fill transitions
+- **Lucide React** icons for beautiful, consistent iconography
 
 ## Color Palette
 
@@ -44,10 +48,16 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ```
 ├── src/
-│   └── app/
-│       ├── globals.css      # Global styles with Tailwind directives
-│       ├── layout.tsx        # Root layout with metadata and font
-│       └── page.tsx          # Home page
+│   ├── app/
+│   │   ├── globals.css      # Global styles with Tailwind directives
+│   │   ├── layout.tsx        # Root layout with metadata and font
+│   │   └── page.tsx          # Home page
+│   ├── components/
+│   │   ├── FeaturesGrid.tsx  # 3-column features grid with animations
+│   │   ├── ChooseToolsCTA.tsx # CTA section with buttons
+│   │   └── index.ts          # Component exports
+│   └── hooks/
+│       └── useScrollAnimation.ts # Intersection Observer hook
 ├── public/
 │   └── favicon.svg           # Custom favicon
 ├── tailwind.config.ts        # Tailwind configuration
@@ -67,7 +77,22 @@ The project uses JetBrains Mono. To change the font, edit the import in `src/app
 
 ### Animations
 
-Custom animations are defined in `tailwind.config.ts` and can be used with classes like `animate-fade-in`, `animate-slide-up`, and `animate-float`.
+Custom animations are defined in `tailwind.config.ts` and can be used with classes like `animate-fade-in`, `animate-slide-up`, `animate-float`, `animate-stagger-in`, and `animate-glow-pulse`.
+
+### Components
+
+The project includes reusable components:
+
+- **FeaturesGrid**: A responsive 3-column grid with hover effects, glow animations, and scroll-triggered staggered entrance
+- **ChooseToolsCTA**: A call-to-action section with outlined buttons that fill on hover with arrow icons
+
+### Scroll Animations
+
+Use the `useScrollAnimation` hook to trigger animations when elements enter the viewport:
+
+```tsx
+const { ref, isVisible } = useScrollAnimation<HTMLDivElement>();
+```
 
 ## Learn More
 
