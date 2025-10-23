@@ -16,7 +16,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-mono leading-relaxed min-h-screen;
+    @apply min-h-screen bg-background font-mono leading-relaxed text-foreground;
   }
 
   h1,
@@ -45,7 +45,7 @@
   }
 
   a {
-    @apply text-accent hover:text-accent/80 transition-colors underline-offset-4 hover:underline;
+    @apply transition-colors text-accent hover:text-accent/80 underline-offset-4 hover:underline;
   }
 
   button:focus-visible,
@@ -57,8 +57,57 @@
     @apply outline-none ring-2 ring-accent-ring ring-offset-2 ring-offset-background rounded-sm;
   }
 
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    @apply block max-w-full;
+  }
+
+  img {
+    @apply h-auto;
+  }
+
   ::selection {
     @apply bg-accent/20 text-foreground;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+  }
+
+  .glow-accent-strong {
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+  }
+
+  .elevation-hover {
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.35);
   }
 }
 

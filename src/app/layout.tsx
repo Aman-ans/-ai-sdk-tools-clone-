@@ -1,3 +1,5 @@
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import type { Metadata } from 'next';
 import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
@@ -18,6 +20,16 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.svg',
   },
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    themeColor: '#050505',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Nebula Interface',
+  },
 };
 
 export default function RootLayout({
@@ -28,8 +40,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={jetbrainsMono.variable}>
       <body className="bg-background text-foreground">
-        <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-18 px-6 py-12 sm:px-10 md:px-16">
+        <Header />
+        <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-6 pb-12 pt-28 sm:px-10 md:px-16">
           {children}
+          <Footer />
         </div>
       </body>
     </html>
