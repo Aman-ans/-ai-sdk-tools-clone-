@@ -1,13 +1,24 @@
+import DemoPanel from '@/components/DemoPanel';
+
 export default function Home() {
   return (
     <main className="flex flex-col gap-12">
-      <section className="animate-fade-in space-y-6">
-        <h1 className="text-foreground">Next.js 14 + Tailwind CSS</h1>
-        <p className="text-muted max-w-2xl">
-          A modern foundation built with Next.js 14, TypeScript, and Tailwind
-          CSS. This template includes a carefully crafted dark theme, JetBrains
-          Mono typography, and accessibility-first focus states.
-        </p>
+      <section className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="animate-fade-in space-y-6">
+          <h1 className="text-foreground">Next.js 14 + Tailwind CSS</h1>
+          <p className="text-muted">
+            A modern foundation built with Next.js 14, TypeScript, and Tailwind
+            CSS. This template includes a carefully crafted dark theme, JetBrains
+            Mono typography, and accessibility-first focus states.
+          </p>
+          <p className="text-sm text-muted">
+            Watch the live demo simulate system initialization with real-time
+            status updates and interactive collapsible panels.
+          </p>
+        </div>
+        <div className="animate-slide-up" style={{ animationDelay: '200ms' }}>
+          <DemoPanel />
+        </div>
       </section>
 
       <section className="animate-slide-up space-y-6" style={{ animationDelay: '100ms' }}>
